@@ -65,7 +65,7 @@
       <section class="block" aria-labelledby="c1">
         <h2 id="c1">Le contexte</h2>
         <p>Le laboratoire pilote ses équipements avec EPICS, un système de contrôle-commande. EPICS Viewer donne une interface web pour suivre leur état en temps réel, que chaque utilisateur organise à sa façon.</p>
-        <p>J'étais le seul développeur du projet. J'ai recueilli le besoin auprès des équipes, choisi la stack, posé l'architecture, puis développé, testé, déployé et documenté l'application.</p>
+        <p>J'étais le seul développeur du projet. J'ai recueilli et formalisé le besoin avec mon encadrant, choisi la stack, posé l'architecture, puis développé, testé, déployé et documenté l'application.</p>
       </section>
 
       <section class="block" aria-labelledby="c2">
@@ -89,10 +89,10 @@
               <circle class="pkt" r="3.5"><animateMotion dur="1.4s" begin="0.4s" repeatCount="indefinite" path="M296 184 H246 V150 H196"/></circle>
               <circle class="pkt alt" r="3"><animateMotion dur="3s" repeatCount="indefinite" path="M196 112 H246 V66 H296 H246 V112 H196"/></circle>
             </g>
-            <g class="node" data-node="nav" tabindex="0" role="img" aria-label="Navigateur : React, TypeScript, Dockview, Ant Design" data-title="Navigateur" data-info="Interface React et TypeScript en panneaux Dockview, que chaque utilisateur organise à sa façon.">
+            <g class="node" data-node="nav" tabindex="0" role="img" aria-label="Navigateur : React, JavaScript, Dockview, Ant Design" data-title="Navigateur" data-info="Interface React en panneaux Dockview, que chaque utilisateur organise à sa façon.">
               <rect class="box" x="18" y="82" width="176" height="96"/>
               <text class="t" x="34" y="112">Navigateur</text>
-              <text class="s" x="34" y="136">React, TypeScript</text>
+              <text class="s" x="34" y="136">React, JavaScript</text>
               <text class="s" x="34" y="156">Dockview, Ant Design</text>
             </g>
             <g class="node" data-node="api" tabindex="0" role="img" aria-label="API REST : Node.js, Express, SQLite, JWT, rôles" data-title="API REST" data-info="Node.js et Express, base SQLite, documentée en OpenAPI. Authentification JWT et contrôle d'accès par rôles.">
@@ -129,10 +129,10 @@
               <circle class="pkt" r="3.5"><animateMotion dur="1.2s" begin="0.4s" repeatCount="indefinite" path="M220 142 V100"/></circle>
               <circle class="pkt alt" r="3"><animateMotion dur="2.8s" repeatCount="indefinite" path="M140 102 V140 V102"/></circle>
             </g>
-            <g class="node" data-node="nav" tabindex="0" role="img" aria-label="Navigateur : React, TypeScript, Dockview, Ant Design" data-title="Navigateur" data-info="Interface React et TypeScript en panneaux Dockview, que chaque utilisateur organise à sa façon.">
+            <g class="node" data-node="nav" tabindex="0" role="img" aria-label="Navigateur : React, JavaScript, Dockview, Ant Design" data-title="Navigateur" data-info="Interface React en panneaux Dockview, que chaque utilisateur organise à sa façon.">
               <rect class="box" x="90" y="8" width="180" height="88"/>
               <text class="t" x="106" y="36">Navigateur</text>
-              <text class="s" x="106" y="58">React, TypeScript</text>
+              <text class="s" x="106" y="58">React, JavaScript</text>
               <text class="s" x="106" y="78">Dockview, Ant Design</text>
             </g>
             <rect class="dash" x="2" y="136" width="356" height="132"/>
@@ -159,7 +159,7 @@
           <figcaption data-diagram-info style="font-size:var(--t-sm);color:var(--soft);margin-top:var(--s3)">Les navigateurs ne se connectent pas directement à EPICS : un proxy WebSocket mutualise l'acquisition pour tous les écrans ouverts. <span class="hint">Survolez ou sélectionnez un bloc pour le détail.</span></figcaption>
         </figure>
         <ul>
-          <li>Front en React et TypeScript, construit avec Vite. Ant Design pour les composants, Dockview pour la disposition en panneaux que l'utilisateur configure.</li>
+          <li>Front en React et JavaScript, construit avec Vite. Ant Design pour les composants, Dockview pour la disposition en panneaux que l'utilisateur configure.</li>
           <li>API REST en Node.js et Express, avec une base SQLite, documentée en OpenAPI.</li>
           <li>Authentification par JWT et contrôle d'accès par rôles.</li>
           <li>Proxy WebSocket qui mutualise l'acquisition des données.</li>
@@ -169,7 +169,7 @@
       <section class="block" aria-labelledby="c3">
         <h2 id="c3">Qualité et livraison</h2>
         <ul>
-          <li>73 tests automatisés sur 15 modules serveur, lancés à chaque livraison.</li>
+          <li>73 tests automatisés côté serveur : connexion, rôles, accès aux vues, sécurité et réglages.</li>
           <li>Conteneurisation avec Docker et refonte du pipeline GitLab CI/CD.</li>
           <li>Spécifications techniques et guide utilisateur.</li>
         </ul>
@@ -180,7 +180,7 @@
         <dl class="facts">
           <dt>Rôle</dt><dd>Seul développeur, du besoin à la production</dd>
           <dt>Durée</dt><dd>Avril à août 2026</dd>
-          <dt>Front</dt><dd>React, TypeScript, Vite, Ant Design, Dockview</dd>
+          <dt>Front</dt><dd>React, JavaScript, Vite, Ant Design, Dockview</dd>
           <dt>Back</dt><dd>Node.js, Express, SQLite, OpenAPI</dd>
           <dt>Accès</dt><dd>JWT, contrôle d'accès par rôles</dd>
           <dt>Livraison</dt><dd>Docker, GitLab CI/CD, 73 tests</dd>

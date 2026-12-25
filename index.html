@@ -103,7 +103,7 @@
       <b>packages</b>: write</code></pre></a>
           <h3>Le pipeline CI/CD de VitalSync</h3>
           <time>GitHub Actions · GHCR</time>
-          <p>Chaque push lance les tests, construit les images Docker et les publie sur le registre GitHub.</p>
+          <p>Un workflow écrit pour tester l'API, construire les images Docker et les publier sur le registre GitHub.</p>
           <a href="https://github.com/Agbadogbe/vitalsync" target="_blank" rel="noopener">Voir le code ›</a>
         </article>
 
@@ -124,7 +124,7 @@
     <div class="slides">
       <div class="slide-track" id="slide-track">
         <article class="slide" data-href="epics-viewer.html" style="background:#181613">
-          <div class="txt top"><h3>EPICS Viewer</h3><p>Supervision temps réel pour le CEA/IRFU.</p><div class="stk">React · TypeScript · Node.js · WebSocket</div></div>
+          <div class="txt top"><h3>EPICS Viewer</h3><p>Supervision temps réel pour le CEA/IRFU.</p><div class="stk">React · Node.js · Express · WebSocket</div></div>
           <div class="art bottom"><img src="assets/img/epics-architecture-sombre.webp" alt="Architecture d'EPICS Viewer"></div>
         </article>
 
@@ -134,12 +134,12 @@
         </article>
 
         <article class="slide" data-href="https://github.com/Agbadogbe/restaurant-booking">
-          <div class="txt top"><h3>Réservation restaurant</h3><p>Une API REST sécurisée, documentée et testée.</p><div class="stk">Express · PostgreSQL · MongoDB · JWT</div></div>
+          <div class="txt top"><h3>Réservation restaurant</h3><p>Une API REST sécurisée, documentée et testée.</p><div class="stk">Express · PostgreSQL · OpenAPI · JWT</div></div>
           <div class="art bleed"><img src="assets/img/api-reservation-openapi.webp" alt="Routes de l'API documentées avec Swagger"></div>
         </article>
 
         <article class="slide" data-href="https://github.com/Agbadogbe/vitalsync">
-          <div class="txt top"><h3>VitalSync</h3><p>Des données médicales, redéployées à chaque push.</p><div class="stk">Node.js · PostgreSQL · Nginx · Kubernetes</div></div>
+          <div class="txt top"><h3>VitalSync</h3><p>Une infrastructure conteneurisée, décrite pour Docker et Kubernetes.</p><div class="stk">Docker · Nginx · Kubernetes · GitHub Actions</div></div>
           <div class="art bleed"><div class="yaml"><span class="fname">k8s/backend-deployment.yaml</span><pre><code><i>apiVersion</i>: apps/v1
 <i>kind</i>: Deployment
 <i>metadata</i>:
@@ -188,7 +188,7 @@
 
   <section class="col sec-story rv">
     <h2 class="h-two">Ce que j'en ai gardé</h2>
-    <p>Un audit apprend à lire une application du côté de celui qui cherche la faille. En revenant au développement, j'ai gardé ce réflexe. Au CEA/IRFU, l'API d'EPICS Viewer chiffre ses secrets et cloisonne les accès par rôle. Dans Onélé, toutes les routes qui décident d'une demande passent par un middleware réservé aux RH.</p>
+    <p>Un audit apprend à lire une application du côté de celui qui cherche la faille. En revenant au développement, j'ai gardé ce réflexe. Au CEA/IRFU, l'API d'EPICS Viewer hache les mots de passe et cloisonne les accès par rôle. Dans Onélé, toutes les routes qui décident d'une demande passent par un middleware réservé aux RH.</p>
     <figure class="real-code">
       <figcaption><span>onele/backend/routes/api.php</span><a href="https://github.com/Agbadogbe/onele/blob/main/backend/routes/api.php" target="_blank" rel="noopener">Voir sur GitHub ›</a></figcaption>
       <pre><code><u>// Administration / RH (web)</u>
@@ -244,8 +244,8 @@ Route::<i>middleware</i>(<s>'admin'</s>)-&gt;<i>group</i>(function () {
       <p>En alternance chez TICS Master, j'ai construit une messagerie temps réel avec la stack MERN. En stage chez Prosuite Africa, j'ai travaillé sur ProShare, une plateforme immobilière, et sur l'intégration d'IA dans les pipelines de prospects.</p>
     </section>
     <section class="chap rv">
-      <h3>Six mois au CEA/IRFU</h3>
-      <p>D'avril à août 2026, au laboratoire LDISC, j'ai mené EPICS Viewer jusqu'à sa version 2.0 : 73 tests back-end sur 15 modules, une CI GitLab refaite, une API documentée en OpenAPI et une interface utilisable sur mobile.</p>
+      <h3>Cinq mois au CEA/IRFU</h3>
+      <p>D'avril à août 2026, au laboratoire LDISC, j'ai mené EPICS Viewer jusqu'à sa version 2.0 : 73 tests back-end, une CI GitLab refaite jusqu'au déploiement, une API documentée en OpenAPI et une interface utilisable sur mobile.</p>
     </section>
     <section class="chap rv">
       <h3>Et maintenant</h3>
@@ -295,7 +295,7 @@ Route::<i>middleware</i>(<s>'admin'</s>)-&gt;<i>group</i>(function () {
       <p>Bonjour, je m'appelle Imhotep Kakpo. Sur GitHub, vous me trouverez sous le nom <strong>Agbadogbe</strong>.</p>
       <p>Mon parcours a commencé à Cotonou, au Bénin, avec un Bachelor à EPITECH. J'y ai appris à développer en équipe, puis j'ai travaillé sur une messagerie temps réel chez TICS Master et sur une plateforme immobilière chez Prosuite Africa.</p>
       <p>J'ai ensuite passé un an dans la cybersécurité, chez Global IT Service, à auditer des applications web et mobiles. Depuis, je conçois mes applications en pensant aussi à ceux qui chercheront à les attaquer.</p>
-      <p>Aujourd'hui je vis en région parisienne. Après six mois au CEA/IRFU, je suis en Mastère Développeur Manager Full Stack à l'EFREI. Je parle français, fon et anglais.</p>
+      <p>Aujourd'hui je vis en région parisienne. Après cinq mois au CEA/IRFU, je suis en Mastère Développeur Manager Full Stack à l'EFREI. Je parle français, fon et anglais.</p>
     </div>
     <p class="about-cta">Pour en savoir plus sur moi, discutez avec mon assistant.</p>
     <div class="about-btn"><a href="#assistant" class="pill-dark">Discuter avec mon assistant</a><a href="CV_Imhotep_KAKPO.pdf" download="CV_Imhotep_KAKPO.pdf" class="pill-light"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M3 13.5h10"/></svg>Télécharger mon CV</a></div>
