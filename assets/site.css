@@ -203,6 +203,7 @@ footer{border-top:1px solid #d2d2d7}
 .chapters{padding-top:40px;display:flex;flex-direction:column}
 .chap{padding-block:44px;border-top:1px solid #e8e8ed;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px}
 .chap:first-child{border-top:0}
+#competences{scroll-margin-top:90px}
 .chap h3{font-size:clamp(22px,2vw,28px);font-weight:600;letter-spacing:-.02em;margin:0;line-height:1.2}
 .chap p{font-size:17px;color:var(--text);margin:0;line-height:1.6}
 .tools{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}

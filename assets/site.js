@@ -157,7 +157,7 @@
   /* ---------- Pages : Sécurité, Parcours, À propos ---------- */
   var views=[].slice.call(document.querySelectorAll('.view')),PAGES=['securite','parcours','apropos'];
   function route(){
-    var h=(location.hash||'').slice(1);if(h==='a-propos')h='apropos';var page=PAGES.indexOf(h)>-1?h:'accueil';
+    var h=(location.hash||'').slice(1);if(h==='a-propos')h='apropos';var page=h==='competences'?'parcours':PAGES.indexOf(h)>-1?h:'accueil';
     views.forEach(function(v){v.hidden=v.dataset.view!==page});
     [].forEach.call(document.querySelectorAll('.links a[data-page]'),function(a){a.classList.toggle('cur',a.dataset.page===page)});
     if(page==='accueil'){
@@ -165,7 +165,10 @@
       var el=h&&document.getElementById(h);
       if(el){setTimeout(function(){el.scrollIntoView({behavior:reduce?'auto':'smooth'})},30)}else{window.scrollTo(0,0)}
       window.dispatchEvent(new Event('resize'));
-    }else{window.scrollTo(0,0)}
+    }else{
+      window.scrollTo(0,0);
+      if(h==='competences')setTimeout(function(){document.getElementById(h).scrollIntoView({behavior:reduce?'auto':'smooth'})},30);
+    }
     if(!reduce&&'IntersectionObserver' in window){
       var v=document.querySelector('.view[data-view="'+page+'"]');
       [].forEach.call(v.querySelectorAll('.rv'),function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');io2.observe(el)}else{el.classList.remove('pre')}});
