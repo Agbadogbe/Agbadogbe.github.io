@@ -1,120 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EPICS Viewer, étude de cas | Imhotep Kakpo</title>
-<meta name="description" content="Étude de cas d'EPICS Viewer, application web de supervision temps réel conçue et livrée seul par Imhotep Kakpo au CEA Paris-Saclay.">
+<meta name="description" content="Étude de cas d'EPICS Viewer, application web de supervision en temps réel conçue et livrée seul par Imhotep Kakpo au CEA.">
 <meta name="author" content="Imhotep Kakpo">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F2EEE5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#181613" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="EPICS Viewer, étude de cas | Imhotep Kakpo">
-<meta property="og:description" content="Supervision temps réel conçue et livrée seul au CEA Paris-Saclay : React, Node.js, proxy WebSocket, Docker, GitLab CI/CD.">
-<meta property="og:type" content="article">
+<meta property="og:description" content="Étude de cas d'EPICS Viewer, application web de supervision en temps réel conçue et livrée seul par Imhotep Kakpo au CEA.">
+<meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://agbadogbe.github.io/epics-viewer.html">
+<meta property="og:image" content="https://agbadogbe.github.io/assets/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://agbadogbe.github.io/epics-viewer.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="main.js" defer></script>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/site.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="20" y="26.5" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="19" fill="currentColor">ik</text><circle cx="31" cy="12" r="2.4" fill="var(--accent)"/></svg>
-      Imhotep Kakpo
-    </a>
-    <nav aria-label="Sections du portfolio">
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <div class="col">
+    <a class="nom" href="index.html">Imhotep Kakpo</a>
+    <button class="btn clair menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu-nav" aria-label="Navigation principale">
       <ul class="menu" id="menu">
         <li><a href="index.html#projets">Projets</a></li>
-        <li><a href="index.html#a-propos">À propos</a></li>
-        <li><a href="index.html#competences">Compétences</a></li>
         <li><a href="index.html#parcours">Parcours</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="securite.html">Sécurité</a></li>
+        <li><a href="index.html#apropos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <div class="head-tools">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">
-        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
-      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
-      </button>
-    </div>
+    <a class="btn" href="CV_Imhotep_KAKPO.pdf" download="CV_Imhotep_KAKPO.pdf"><span class="vh">Télécharger mon </span>CV</a>
   </div>
-  <div class="progress" aria-hidden="true"><span></span></div>
 </header>
 
 <main id="contenu">
-  <div class="wrap">
-    <header class="case-hero">
-      <a class="back" href="index.html#projets">← Retour aux projets</a>
-      <p class="eyebrow">Étude de cas · CEA, IRFU, Paris-Saclay · avril à août 2026</p>
-      <h1>EPICS Viewer</h1>
-      <p class="lead">Une application web de supervision temps réel, conçue et livrée seul pendant mon stage au CEA. Elle est en service au laboratoire depuis août 2026.</p>
-    </header>
+  <div class="col etude">
+    <a class="retour" href="index.html#projets">Retour aux projets</a>
+    <h1>EPICS Viewer</h1>
+    <p class="chapo">Une application web de supervision en temps réel, que j'ai conçue et livrée seul pendant mon stage au CEA. Elle est en service au laboratoire depuis août 2026.</p>
+    <dl class="fiche">
+      <div><dt>Rôle</dt><dd>Seul développeur</dd></div>
+      <div><dt>Cadre</dt><dd>CEA, IRFU, Paris-Saclay<br>Avril à août 2026</dd></div>
+      <div><dt>Technologies</dt><dd>React, Node.js, Express, WebSocket, SQLite, Docker</dd></div>
+      <div><dt>Résultat</dt><dd>Version 2.0 en service, 73 tests côté serveur</dd></div>
+    </dl>
 
-    <div class="prose">
-      <section class="block" aria-labelledby="c1">
-        <h2 id="c1">Le contexte</h2>
-        <p>Le laboratoire pilote ses équipements avec EPICS, un système de contrôle-commande. EPICS Viewer donne une interface web pour suivre leur état en temps réel, que chaque utilisateur organise à sa façon.</p>
-        <p>J'étais le seul développeur du projet. J'ai recueilli et formalisé le besoin avec mon encadrant, choisi la stack, posé l'architecture, puis développé, testé, déployé et documenté l'application.</p>
-      </section>
+    <section class="part" aria-labelledby="p1">
+      <h2 id="p1">Le besoin</h2>
+      <div>
+        <p>Le laboratoire pilote ses équipements avec EPICS, un système de contrôle-commande. Il lui fallait une interface web pour suivre leur état en temps réel, que chacun puisse organiser à sa façon.</p>
+        <p>J'ai recueilli et formalisé ce besoin avec mon encadrant, choisi la stack, posé l'architecture, puis développé, testé, déployé et documenté l'application.</p>
+      </div>
+    </section>
 
-      <section class="block" aria-labelledby="c2">
-        <h2 id="c2">L'architecture</h2>
-        <figure class="diagram" data-diagram style="margin:var(--s5) 0">
-          <svg class="diag wide" viewBox="0 0 760 252" role="group" aria-labelledby="dg-t dg-d">
+    <section class="part" aria-labelledby="p2">
+      <h2 id="p2">L'architecture</h2>
+      <div>
+        <figure class="schema">
+          <svg class="wide" viewBox="0 0 760 264" role="img" aria-labelledby="dg-t dg-d">
             <title id="dg-t">Architecture d'EPICS Viewer</title>
             <desc id="dg-d">Le navigateur parle à l'API REST en HTTP et au proxy WebSocket. Le proxy est le seul à lire le système EPICS du laboratoire. API et proxy tournent dans des conteneurs Docker.</desc>
             <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="currentColor" stroke-width="1.4"/></marker></defs>
-            <rect class="dash" x="284" y="6" width="232" height="240"/>
-            <text class="e" x="510" y="241" text-anchor="end">conteneurs Docker</text>
+            <rect class="dash" x="284" y="6" width="232" height="252"/>
+            <text class="e" x="508" y="250" text-anchor="end">conteneurs Docker</text>
             <path class="ln" d="M194 112 H246 V66 H298" marker-end="url(#ar)" marker-start="url(#ar)"/>
             <text class="e" x="206" y="104">HTTP</text>
             <path class="ln" d="M194 150 H246 V184 H298" marker-end="url(#ar)" marker-start="url(#ar)"/>
             <text class="e" x="252" y="176">ws</text>
-            <path class="ln" d="M598 184 H502" marker-end="url(#ar)"/>
-            <text class="e" x="518" y="176">flux</text>
-            <g class="pkts" aria-hidden="true">
-              <circle class="pkt" r="3.5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M596 184 H504"/></circle>
-              <circle class="pkt" r="3.5"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M596 184 H504"/></circle>
-              <circle class="pkt" r="3.5"><animateMotion dur="1.4s" begin="0.4s" repeatCount="indefinite" path="M296 184 H246 V150 H196"/></circle>
-              <circle class="pkt alt" r="3"><animateMotion dur="3s" repeatCount="indefinite" path="M196 112 H246 V66 H296 H246 V112 H196"/></circle>
-            </g>
-            <g class="node" data-node="nav" tabindex="0" role="img" aria-label="Navigateur : React, JavaScript, Dockview, Ant Design" data-title="Navigateur" data-info="Interface React en panneaux Dockview, que chaque utilisateur organise à sa façon.">
+            <path class="ln" d="M590 184 H502" marker-end="url(#ar)"/>
+            <text class="e" x="536" y="176">flux</text>
+            <g class="node">
               <rect class="box" x="18" y="82" width="176" height="96"/>
               <text class="t" x="34" y="112">Navigateur</text>
               <text class="s" x="34" y="136">React, JavaScript</text>
               <text class="s" x="34" y="156">Dockview, Ant Design</text>
             </g>
-            <g class="node" data-node="api" tabindex="0" role="img" aria-label="API REST : Node.js, Express, SQLite, JWT, rôles" data-title="API REST" data-info="Node.js et Express, base SQLite, documentée en OpenAPI. Authentification JWT et contrôle d'accès par rôles.">
+            <g class="node">
               <rect class="box" x="300" y="20" width="200" height="92"/>
               <text class="t" x="316" y="50">API REST</text>
               <text class="s" x="316" y="74">Node.js, Express, SQLite</text>
               <text class="s" x="316" y="94">JWT, contrôle par rôles</text>
             </g>
-            <g class="node" data-node="proxy" tabindex="0" role="img" aria-label="Proxy WebSocket : acquisition mutualisée" data-title="Proxy WebSocket" data-info="Il mutualise l'acquisition des données pour tous les écrans ouverts : les navigateurs ne parlent jamais directement à EPICS.">
+            <g class="node">
               <rect class="box hl" x="300" y="138" width="200" height="92"/>
               <text class="t" x="316" y="168">Proxy WebSocket</text>
               <text class="s" x="316" y="192">acquisition mutualisée</text>
               <text class="s" x="316" y="212">pour tous les écrans</text>
             </g>
-            <g class="node" data-node="epics" tabindex="0" role="img" aria-label="EPICS : contrôle-commande du laboratoire" data-title="EPICS" data-info="Le système de contrôle-commande du laboratoire. Seul le proxy le lit, en continu.">
-              <rect class="box" x="600" y="138" width="142" height="92"/>
-              <text class="t" x="616" y="168">EPICS</text>
-              <text class="s" x="616" y="192">contrôle-commande</text>
-              <text class="s" x="616" y="212">du laboratoire</text>
+            <g class="node">
+              <rect class="box" x="592" y="138" width="162" height="92"/>
+              <text class="t" x="608" y="168">EPICS</text>
+              <text class="s" x="608" y="192">contrôle-commande</text>
+              <text class="s" x="608" y="212">du laboratoire</text>
             </g>
           </svg>
-          <svg class="diag tall" viewBox="0 0 360 440" role="group" aria-labelledby="dg-t2">
+          <svg class="tall" viewBox="0 0 360 440" role="img" aria-labelledby="dg-t2">
             <title id="dg-t2">Architecture d'EPICS Viewer : navigateur, API REST, proxy WebSocket, EPICS</title>
             <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="currentColor" stroke-width="1.4"/></marker></defs>
             <path class="ln" d="M140 98 V144" marker-end="url(#ar2)" marker-start="url(#ar2)"/>
@@ -123,93 +111,87 @@
             <text class="e" x="228" y="126">ws</text>
             <path class="ln" d="M268 328 V242" marker-end="url(#ar2)"/>
             <text class="e" x="276" y="292">flux</text>
-            <g class="pkts" aria-hidden="true">
-              <circle class="pkt" r="3.5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M268 326 V244"/></circle>
-              <circle class="pkt" r="3.5"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M268 326 V244"/></circle>
-              <circle class="pkt" r="3.5"><animateMotion dur="1.2s" begin="0.4s" repeatCount="indefinite" path="M220 142 V100"/></circle>
-              <circle class="pkt alt" r="3"><animateMotion dur="2.8s" repeatCount="indefinite" path="M140 102 V140 V102"/></circle>
-            </g>
-            <g class="node" data-node="nav" tabindex="0" role="img" aria-label="Navigateur : React, JavaScript, Dockview, Ant Design" data-title="Navigateur" data-info="Interface React en panneaux Dockview, que chaque utilisateur organise à sa façon.">
+            <g class="node">
               <rect class="box" x="90" y="8" width="180" height="88"/>
               <text class="t" x="106" y="36">Navigateur</text>
               <text class="s" x="106" y="58">React, JavaScript</text>
               <text class="s" x="106" y="78">Dockview, Ant Design</text>
             </g>
             <rect class="dash" x="2" y="136" width="356" height="132"/>
-            <text class="e" x="352" y="262" text-anchor="end">conteneurs Docker</text>
-            <g class="node" data-node="api" tabindex="0" role="img" aria-label="API REST : Node.js, Express, SQLite, JWT, rôles" data-title="API REST" data-info="Node.js et Express, base SQLite, documentée en OpenAPI. Authentification JWT et contrôle d'accès par rôles.">
+            <text class="e" x="12" y="260">conteneurs Docker</text>
+            <g class="node">
               <rect class="box" x="10" y="146" width="164" height="94"/>
               <text class="t" x="22" y="174">API REST</text>
               <text class="s" x="22" y="196">Node.js, Express</text>
               <text class="s" x="22" y="216">SQLite, JWT, rôles</text>
             </g>
-            <g class="node" data-node="proxy" tabindex="0" role="img" aria-label="Proxy WebSocket : acquisition mutualisée" data-title="Proxy WebSocket" data-info="Il mutualise l'acquisition des données pour tous les écrans ouverts : les navigateurs ne parlent jamais directement à EPICS.">
+            <g class="node">
               <rect class="box hl" x="186" y="146" width="164" height="94"/>
               <text class="t" x="198" y="174">Proxy WebSocket</text>
               <text class="s" x="198" y="196">acquisition</text>
               <text class="s" x="198" y="216">mutualisée</text>
             </g>
-            <g class="node" data-node="epics" tabindex="0" role="img" aria-label="EPICS : contrôle-commande du laboratoire" data-title="EPICS" data-info="Le système de contrôle-commande du laboratoire. Seul le proxy le lit, en continu.">
+            <g class="node">
               <rect class="box" x="186" y="330" width="164" height="94"/>
               <text class="t" x="198" y="358">EPICS</text>
               <text class="s" x="198" y="380">contrôle-commande</text>
               <text class="s" x="198" y="400">du laboratoire</text>
             </g>
           </svg>
-          <figcaption data-diagram-info style="font-size:var(--t-sm);color:var(--soft);margin-top:var(--s3)">Les navigateurs ne se connectent pas directement à EPICS : un proxy WebSocket mutualise l'acquisition pour tous les écrans ouverts. <span class="hint">Survolez ou sélectionnez un bloc pour le détail.</span></figcaption>
+          <figcaption>Seul le proxy lit EPICS. L'API et le proxy tournent dans des conteneurs Docker.</figcaption>
         </figure>
-        <ul>
-          <li>Front en React et JavaScript, construit avec Vite. Ant Design pour les composants, Dockview pour la disposition en panneaux que l'utilisateur configure.</li>
-          <li>API REST en Node.js et Express, avec une base SQLite, documentée en OpenAPI.</li>
-          <li>Authentification par JWT et contrôle d'accès par rôles.</li>
-          <li>Proxy WebSocket qui mutualise l'acquisition des données.</li>
-        </ul>
-      </section>
-
-      <section class="block" aria-labelledby="c3">
-        <h2 id="c3">Qualité et livraison</h2>
-        <ul>
-          <li>73 tests automatisés côté serveur : connexion, rôles, accès aux vues, sécurité et réglages.</li>
-          <li>Conteneurisation avec Docker et refonte du pipeline GitLab CI/CD.</li>
-          <li>Spécifications techniques et guide utilisateur.</li>
-        </ul>
-      </section>
-
-      <section class="block" aria-labelledby="c4">
-        <h2 id="c4">En résumé</h2>
-        <dl class="facts">
-          <dt>Rôle</dt><dd>Seul développeur, du besoin à la production</dd>
-          <dt>Durée</dt><dd>Avril à août 2026</dd>
-          <dt>Front</dt><dd>React, JavaScript, Vite, Ant Design, Dockview</dd>
-          <dt>Back</dt><dd>Node.js, Express, SQLite, OpenAPI</dd>
-          <dt>Accès</dt><dd>JWT, contrôle d'accès par rôles</dd>
-          <dt>Livraison</dt><dd>Docker, GitLab CI/CD, 73 tests</dd>
-        </dl>
-        <p class="small" style="margin-top:var(--s5);color:var(--soft)">Le code appartient au CEA et n'est pas public. Je peux en parler en détail en entretien.</p>
-      </section>
-    </div>
-  </div>
-
-  <section class="section contact" aria-labelledby="contact-titre" style="margin-top:var(--s7)">
-    <div class="wrap">
-      <div class="section-head"><div><h2 id="contact-titre">Parlons-en</h2><p>Je cherche une alternance ou un stage de six mois.</p></div></div>
-      <div class="mail-row">
-        <a class="mail" href="mailto:imhotepkakpo6@gmail.com?subject=Alternance%20ou%20stage">imhotepkakpo6@gmail.com</a>
-        <button type="button" class="copy" data-copy="imhotepkakpo6@gmail.com" aria-label="Copier l'adresse e-mail">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-          <span class="copy-label">Copier</span>
-        </button>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="part" aria-labelledby="p3">
+      <h2 id="p3">Les choix</h2>
+      <div>
+        <h3>Une acquisition partagée par tous les écrans</h3>
+        <p>Si chaque navigateur se connectait au système du laboratoire, sa charge augmenterait avec le nombre d'écrans ouverts. Le proxy WebSocket garde une seule connexion et compte les écrans qui affichent chaque mesure. Une mesure n'est donc demandée qu'une fois, et elle est libérée quand plus personne ne la regarde.</p>
+        <p><a class="lien" href="index.html#simulation">Essayer la simulation</a></p>
+        <h3>Une interface que chacun compose</h3>
+        <p>L'écran est découpé en panneaux avec Dockview, et chaque utilisateur les dispose comme il veut. Les composants viennent d'Ant Design. L'interface existe en français et en anglais, et reste utilisable sur mobile.</p>
+        <h3>Des accès cloisonnés par rôle</h3>
+        <p>L'API, documentée en OpenAPI, authentifie avec des jetons JWT et vérifie le rôle de l'utilisateur. Les mots de passe sont hachés avec bcrypt. C'est l'habitude que j'ai prise pendant <a class="lien" href="securite.html">mon année d'audit</a>.</p>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="p4">
+      <h2 id="p4">Tests et livraison</h2>
+      <div>
+        <ul class="points">
+          <li>73 tests automatisés côté serveur : connexion, rôles, accès aux vues, sécurité et réglages.</li>
+          <li>Application conteneurisée avec Docker, pipeline GitLab CI/CD refait jusqu'au déploiement.</li>
+          <li>Spécifications techniques et guide utilisateur rédigés pour le laboratoire.</li>
+        </ul>
+        <p>Le code appartient au CEA et n'est pas public. Je peux en parler en détail en entretien.</p>
+      </div>
+    </section>
+
+    <nav class="voisins" aria-label="Autres études de cas">
+      <a href="parcops.html"><strong>ParcOps</strong>Un parc de serveurs qu'Ansible lit en direct</a>
+      <a href="securite.html"><strong>Sécurité applicative</strong>Un an d'audits chez Global IT Service</a>
+    </nav>
+  </div>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <span>© 2026 Imhotep Kakpo</span>
-    <a href="index.html">Retour au portfolio</a>
+<footer class="contact" id="contact">
+  <div class="col">
+    <h2>Me contacter</h2>
+    <p>Je cherche un stage de six mois, de janvier à juin 2027, en Île-de-France.</p>
+    <div class="adresse">
+      <a href="mailto:imhotepkakpo6@gmail.com?subject=Stage%20de%20janvier%20%C3%A0%20juin%202027">imhotepkakpo6@gmail.com</a>
+      <button type="button" id="copier" aria-live="polite">Copier l'adresse</button>
+    </div>
+    <div class="pied">
+      <span>© 2026 Imhotep Kakpo</span>
+      <ul>
+        <li><a href="https://github.com/Agbadogbe" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/imhotep-kakpo-9a48a5237" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="CV_Imhotep_KAKPO.pdf" download="CV_Imhotep_KAKPO.pdf">CV en PDF</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
-
 </body>
 </html>

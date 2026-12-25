@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sécurité applicative | Imhotep Kakpo</title>
+<meta name="description" content="Un an d'audits PASSI et de tests d'intrusion chez Global IT Service, et ce qu'Imhotep Kakpo en a gardé comme développeur.">
+<meta name="author" content="Imhotep Kakpo">
+<meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Sécurité applicative | Imhotep Kakpo">
+<meta property="og:description" content="Un an d'audits PASSI et de tests d'intrusion chez Global IT Service, et ce qu'Imhotep Kakpo en a gardé comme développeur.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://agbadogbe.github.io/securite.html">
+<meta property="og:image" content="https://agbadogbe.github.io/assets/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://agbadogbe.github.io/securite.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <div class="col">
+    <a class="nom" href="index.html">Imhotep Kakpo</a>
+    <button class="btn clair menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu-nav" aria-label="Navigation principale">
+      <ul class="menu" id="menu">
+        <li><a href="index.html#projets">Projets</a></li>
+        <li><a href="index.html#parcours">Parcours</a></li>
+        <li><a href="securite.html" aria-current="page">Sécurité</a></li>
+        <li><a href="index.html#apropos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="CV_Imhotep_KAKPO.pdf" download="CV_Imhotep_KAKPO.pdf"><span class="vh">Télécharger mon </span>CV</a>
+  </div>
+</header>
+
+<main id="contenu">
+  <div class="col etude">
+    <a class="retour" href="index.html#parcours">Retour au parcours</a>
+    <h1>Sécurité applicative</h1>
+    <p class="chapo">Un an d'audits et de tests d'intrusion chez Global IT Service, à Cotonou, avant de revenir au code.</p>
+    <dl class="fiche">
+      <div><dt>Entreprise</dt><dd>Global IT Service</dd></div>
+      <div><dt>Période</dt><dd>Juillet 2024 à août 2025</dd></div>
+      <div><dt>Audits PASSI</dt><dd>Trois plateformes web et mobiles</dd></div>
+      <div><dt>Secteurs</dt><dd>Banque, assurance, secteur public</dd></div>
+    </dl>
+
+    <section class="part" aria-labelledby="p1">
+      <h2 id="p1">Les missions</h2>
+      <div>
+        <h3>Audits PASSI</h3>
+        <p>Trois plateformes web et mobiles auditées. Pour chacune, les risques de sécurité applicative et les écarts de conformité, consignés dans un rapport.</p>
+        <h3>Tests d'intrusion</h3>
+        <p>Tests sur les applications des clients, côté web et côté mobile. Les vulnérabilités trouvées étaient remontées avec leur correctif.</p>
+        <h3>Outil de conformité</h3>
+        <p>Déploiement d'un outil de gouvernance, de gestion des risques et de conformité, pour réunir le suivi au même endroit.</p>
+        <h3>Référentiels</h3>
+        <p>Accompagnement sur FSSN, PSSIE et PC-PKI, et sur la mise en place d'un SMSI. Les écarts étaient relevés exigence par exigence.</p>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="p2">
+      <h2 id="p2">Ce que j'en ai gardé</h2>
+      <div>
+        <p>Un audit apprend à lire une application du côté de celui qui cherche la faille. En revenant au développement, j'ai gardé ce réflexe.</p>
+        <p>Au CEA, l'API d'EPICS Viewer hache les mots de passe et cloisonne les accès par rôle. Dans Onélé, toutes les routes qui décident d'une demande passent par un middleware réservé aux RH.</p>
+        <figure class="code"><figcaption><span>onele/backend/routes/api.php</span><a href="https://github.com/Agbadogbe/onele/blob/main/backend/routes/api.php" target="_blank" rel="noopener">Voir sur GitHub</a></figcaption><pre tabindex="0" role="region" aria-label="Routes réservées aux RH dans Onélé"><code><u>// Administration / RH (web)</u>
+Route::<i>middleware</i>(<s>'admin'</s>)-&gt;<i>group</i>(function () {
+    Route::<i>patch</i>(<s>'/demandes/{demande}/statut'</s>, [DemandeController::class, <s>'updateStatut'</s>]);
+
+    Route::<i>post</i>(<s>'/materiels'</s>, [MaterielController::class, <s>'store'</s>]);
+    Route::<i>get</i>(<s>'/materiels/{materiel}'</s>, [MaterielController::class, <s>'show'</s>]);
+    Route::<i>put</i>(<s>'/materiels/{materiel}'</s>, [MaterielController::class, <s>'update'</s>]);
+    Route::<i>delete</i>(<s>'/materiels/{materiel}'</s>, [MaterielController::class, <s>'destroy'</s>]);
+
+    Route::<i>apiResource</i>(<s>'utilisateurs'</s>, UserController::class)-&gt;<i>parameters</i>([<s>'utilisateurs'</s> =&gt; <s>'user'</s>]);
+
+    Route::<i>get</i>(<s>'/dashboard'</s>, [DashboardController::class, <s>'index'</s>]);
+    Route::<i>get</i>(<s>'/historiques'</s>, [HistoriqueController::class, <s>'index'</s>]);
+});</code></pre></figure>
+      </div>
+    </section>
+
+    <nav class="voisins" aria-label="Autres études de cas">
+      <a href="epics-viewer.html"><strong>EPICS Viewer</strong>La supervision en temps réel d'un laboratoire du CEA</a>
+      <a href="parcops.html"><strong>ParcOps</strong>Un parc de serveurs qu'Ansible lit en direct</a>
+    </nav>
+  </div>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="col">
+    <h2>Me contacter</h2>
+    <p>Je cherche un stage de six mois, de janvier à juin 2027, en Île-de-France.</p>
+    <div class="adresse">
+      <a href="mailto:imhotepkakpo6@gmail.com?subject=Stage%20de%20janvier%20%C3%A0%20juin%202027">imhotepkakpo6@gmail.com</a>
+      <button type="button" id="copier" aria-live="polite">Copier l'adresse</button>
+    </div>
+    <div class="pied">
+      <span>© 2026 Imhotep Kakpo</span>
+      <ul>
+        <li><a href="https://github.com/Agbadogbe" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/imhotep-kakpo-9a48a5237" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="CV_Imhotep_KAKPO.pdf" download="CV_Imhotep_KAKPO.pdf">CV en PDF</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

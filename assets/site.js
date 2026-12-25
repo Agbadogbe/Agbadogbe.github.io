@@ -1,38 +1,80 @@
-/* Portfolio Imhotep Kakpo */
+/* Portfolio d'Imhotep Kakpo */
 (function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var PLAY='<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.8v10.4L13 8z"/></svg>';
-  var PAUSE='<svg viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>';
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id){return document.getElementById(id)}
 
-  /* ---------- Menu Projets ---------- */
-  var ddb=document.getElementById('dd-btn'),ddm=document.getElementById('dd-menu');
-  ddb.addEventListener('click',function(e){e.stopPropagation();var o=ddb.getAttribute('aria-expanded')!=='true';ddb.setAttribute('aria-expanded',o);ddm.classList.toggle('open',o)});
-  document.addEventListener('click',function(){ddb.setAttribute('aria-expanded','false');ddm.classList.remove('open')});
+  /* ---------- Menu sur petit écran ---------- */
+  var mb=$('menu-btn'),menu=$('menu');
+  function fermer(){mb.setAttribute('aria-expanded','false');menu.classList.remove('ouvert')}
+  mb.addEventListener('click',function(){var o=mb.getAttribute('aria-expanded')!=='true';mb.setAttribute('aria-expanded',o);menu.classList.toggle('ouvert',o)});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))fermer()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mb.getAttribute('aria-expanded')==='true'){fermer();mb.focus()}});
 
-  /* ---------- Apparitions au défilement ---------- */
-  if(!reduce && 'IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-    [].forEach.call(document.querySelectorAll('.rv'),function(el){ if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');io.observe(el)} });
-  }
+  /* ---------- Copier l'adresse ---------- */
+  var cp=$('copier');
+  if(cp)cp.addEventListener('click',function(){
+    var addr='imhotepkakpo6@gmail.com';
+    function dire(t){cp.textContent=t;setTimeout(function(){cp.textContent="Copier l'adresse"},2200)}
+    try{navigator.clipboard.writeText(addr).then(function(){dire('Adresse copiée')},function(){dire('Copie impossible')})}catch(e){dire('Copie impossible')}
+  });
 
-  /* ---------- Phrase tapée ---------- */
-  var out=document.getElementById('typed-out');
-  if(!reduce){
-    var parts=[["Je suis Imhotep, un ",0],["développeur full stack",1],[" qui construit des applications web temps réel, de l'API jusqu'au déploiement.",0]];
-    out.innerHTML='';var pi=0,ci=0,node;
-    setTimeout(function step(){
-      if(pi>=parts.length)return;
-      if(ci===0){node=document.createElement(parts[pi][1]?'strong':'span');out.appendChild(node)}
-      node.textContent+=parts[pi][0][ci++];
-      if(ci>=parts[pi][0].length){pi++;ci=0}
-      setTimeout(step,34);
-    },400);
-  }
+  /* ---------- Simulation : le proxy d'EPICS Viewer ----------
+     Chaque écran ouvert affiche la même mesure. Avec le proxy, le laboratoire ne voit qu'une connexion.
+     Sans lui, il en verrait une par écran. Les valeurs sont fictives. */
+  var plan=$('plan');
+  if(plan)(function(){
+    var NS='http://www.w3.org/2000/svg',svg=plan.querySelector('svg'),labo=plan.querySelector('.labo-bloc'),proxy=plan.querySelector('.proxy');
+    var ecrans=[].slice.call(plan.querySelectorAll('.ecran')),nb=$('nb'),phrase=$('phrase'),bascule=$('bascule'),pause=$('pause');
+    var avec=true,marche=!reduce,visible=true,t=0,avant=0,traits=[];
+    function ouverts(){return ecrans.filter(function(e){return e.getAttribute('aria-pressed')==='true'})}
+    function pos(el){var p=plan.getBoundingClientRect(),r=el.getBoundingClientRect();return{g:r.left-p.left,d:r.right-p.left,y:r.top-p.top+r.height/2}}
+    function trait(a,b,cl,dec){
+      var m=(a.d+b.g)/2,p=document.createElementNS(NS,'path'),c=document.createElementNS(NS,'circle');
+      p.setAttribute('d','M'+a.d+' '+a.y+' C'+m+' '+a.y+' '+m+' '+b.y+' '+b.g+' '+b.y);if(cl)p.setAttribute('class',cl);
+      c.setAttribute('r',3.5);svg.appendChild(p);svg.appendChild(c);traits.push({p:p,c:c,l:p.getTotalLength(),dec:dec});
+    }
+    function dessiner(){
+      while(svg.firstChild)svg.removeChild(svg.firstChild);traits=[];
+      var o=ouverts(),L=pos(labo),P=pos(proxy);
+      if(avec){if(o.length)trait(L,P,'labo',0);o.forEach(function(e){trait(P,pos(e),'',.5)})}
+      else o.forEach(function(e,i){trait(L,pos(e),'labo',i/6)});
+      image();
+    }
+    function compter(){
+      var n=ouverts().length,c=avec?Math.min(n,1):n;
+      nb.textContent=c;
+      phrase.textContent=(c>1?'connexions':'connexion')+' vers le laboratoire pour '+n+(n>1?' écrans ouverts':' écran ouvert');
+      plan.classList.toggle('sans-proxy',!avec);
+      bascule.textContent=avec?'Retirer le proxy':'Remettre le proxy';
+      dessiner();
+    }
+    function mesure(x){return 21+Math.sin(x*1.1)*.9+Math.sin(x*2.7+1)*.45+Math.sin(x*6.1)*.12}
+    function image(){
+      var pts=[],i;for(i=0;i<=40;i++)pts.push((i*3)+','+(12-(mesure(t-(40-i)*.12)-21)*7).toFixed(2));
+      var s=pts.join(' '),v=mesure(t).toFixed(1).replace('.',',');
+      ouverts().forEach(function(e){e.querySelector('polyline').setAttribute('points',s);e.querySelector('.val').textContent=v});
+      traits.forEach(function(k){var q=k.p.getPointAtLength(((t*.7+k.dec)%1)*k.l);k.c.setAttribute('cx',q.x);k.c.setAttribute('cy',q.y)});
+    }
+    function boucle(n){
+      if(!marche||!visible){avant=0;return}
+      if(avant)t+=Math.min(.1,(n-avant)/1000);avant=n;image();requestAnimationFrame(boucle);
+    }
+    function lancer(){if(marche&&visible&&!avant)requestAnimationFrame(boucle)}
+    ecrans.forEach(function(e){e.addEventListener('click',function(){e.setAttribute('aria-pressed',e.getAttribute('aria-pressed')!=='true');compter()})});
+    bascule.addEventListener('click',function(){avec=!avec;compter()});
+    pause.textContent=marche?'Pause':'Animer';
+    pause.addEventListener('click',function(){marche=!marche;pause.textContent=marche?'Pause':'Animer';lancer()});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[es.length-1].isIntersecting;lancer()}).observe(plan);
+    if('ResizeObserver' in window)new ResizeObserver(dessiner).observe(plan);else window.addEventListener('resize',dessiner);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(dessiner);
+    compter();lancer();
+  })();
 
   /* ---------- Assistant ---------- */
+  if(!$('bot'))return;
   var A=[
     {k:['qui','présente','presente','toi','profil','imhotep'],q:'Qui est Imhotep ?',a:"Imhotep est développeur full stack, en Mastère à l'EFREI Paris. Il a commencé à Cotonou, entre développement web et un an d'audit de sécurité, puis a fait son stage de fin de Bachelor au CEA/IRFU."},
-    {k:['stack','techno','langage','compétence','competence','outil','maîtrise','maitrise'],q:'Sa stack ?',a:"React, Node.js/Express, PHP/Laravel, PostgreSQL, MongoDB, SQLite, Redis, Docker, GitLab CI et GitHub Actions. Flutter côté mobile. Sur son projet ParcOps : Angular, TypeScript, Python et Ansible. Il a aussi pratiqué Java/Spring Boot, C#/ASP.NET Core et Vue.js en projets d'école."},
+    {k:['stack','techno','langage','compétence','competence','outil','maîtrise','maitrise'],q:'Sa stack ?',a:"React, Node.js/Express, PHP/Laravel, PostgreSQL, MongoDB, SQLite, Redis, Docker, GitLab CI et GitHub Actions. Flutter côté mobile. Sur son projet ParcOps : Angular, TypeScript, Python et Ansible. Il a aussi travaillé avec Java et Spring Boot, C# et ASP.NET Core, et Vue.js."},
     {k:['epics','cea','irfu','ldisc','supervision'],q:'EPICS Viewer ?',a:"Une application de supervision temps réel pour le laboratoire LDISC du CEA/IRFU. Il l'a menée jusqu'à la version 2.0 : 73 tests back-end, droits par rôle appliqués tout de suite, interface utilisable sur mobile."},
     {k:['parcops','serveur','ansible','angular','python','fastapi'],q:'',a:"ParcOps, son outil de gestion de parc : on recense des serveurs, on vérifie en direct que leur port SSH répond, et Ansible lit la liste dans l'API pour déployer. Front Angular, API Python FastAPI, 82 tests automatisés."},
     {k:['cherche','recherche','dispo','disponible','janvier','offre','recrut','stage'],q:'Il cherche quoi ?',a:"Un stage de 6 mois, de janvier à juin 2027, en Île-de-France. Développement full stack ou back-end de préférence."},
@@ -41,12 +83,8 @@
     {k:['langue','anglais','english','fon'],q:'',a:"Français, fon, et anglais professionnel (niveau B2)."},
     {k:['bonjour','salut','hello','coucou'],q:'',a:"Salut ! Demande-moi ce que fait Imhotep, ses projets ou comment le joindre."}
   ];
-  var bt=document.getElementById('bubble-text'),chips=document.getElementById('chips'),form=document.getElementById('ask'),input=document.getElementById('q'),tt=null;
-  function say(text){
-    clearTimeout(tt); if(window.__wave)window.__wave();
-    if(reduce){bt.textContent=text;return}
-    bt.textContent='';var i=0;(function t(){bt.textContent=text.slice(0,++i);if(i<text.length)tt=setTimeout(t,16)})();
-  }
+  var bt=$('bubble-text'),chips=$('chips'),form=$('ask'),input=$('q');
+  function say(text){if(window.__wave)window.__wave();bt.textContent=text}
   A.filter(function(x){return x.q}).forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x.q;b.addEventListener('click',function(){say(x.a)});chips.appendChild(b)});
   form.addEventListener('submit',function(e){
     e.preventDefault();var q=input.value.trim();if(!q)return;input.value='';
@@ -54,8 +92,21 @@
     say(hit?hit.a:"Je n'ai pas encore la réponse à ça. Écris directement à Imhotep : imhotepkakpo6@gmail.com.");
   });
 
-  /* ---------- Avatar 3D ---------- */
-  try{buildBot()}catch(e){}
+  /* Sans three.js ou sans WebGL, la place du robot est rendue au texte */
+  function sansRobot(){$('bot').parentNode.classList.add('sans-robot')}
+
+  /* three.js n'est téléchargé que lorsque l'assistant approche de l'écran */
+  var botAsked=false;
+  function loadBot(){
+    if(botAsked)return;botAsked=true;
+    var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    sc.onerror=sansRobot;
+    sc.onload=function(){try{buildBot()}catch(e){sansRobot()}};document.body.appendChild(sc);
+  }
+  if('IntersectionObserver' in window){
+    var ioBot=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){ioBot.disconnect();loadBot()}},{rootMargin:'400px 0px'});
+    ioBot.observe($('bot'));
+  }else loadBot();
   function buildBot(){
     if(!window.THREE)return;
     var wrap=document.getElementById('bot');
@@ -65,14 +116,14 @@
     wrap.appendChild(renderer.domElement);
     var scene=new THREE.Scene();
     var cam=new THREE.PerspectiveCamera(28,1,.1,100);
-    cam.position.set(0,-.95,10.2);cam.lookAt(0,-.95,0);
+    cam.position.set(0,-.6,11);cam.lookAt(0,-.6,0);
     scene.add(new THREE.HemisphereLight(0xffffff,0x8f95a6,1));
     var key=new THREE.DirectionalLight(0xffffff,.9);key.position.set(4,6,7);scene.add(key);
-    var rim=new THREE.DirectionalLight(0xc0b0ff,.5);rim.position.set(-5,2,-4);scene.add(rim);
+    var rim=new THREE.DirectionalLight(0xbfe6d5,.5);rim.position.set(-5,2,-4);scene.add(rim);
     var white=new THREE.MeshStandardMaterial({color:0xf3f3f6,roughness:.3,metalness:.05});
     var metal=new THREE.MeshStandardMaterial({color:0xa0a6b1,roughness:.32,metalness:.6});
     var dark=new THREE.MeshStandardMaterial({color:0x0e0f13,roughness:.1,metalness:.5,side:THREE.DoubleSide});
-    var glow=new THREE.MeshBasicMaterial({color:0x9b86ff});
+    var glow=new THREE.MeshBasicMaterial({color:0x8fd6b4});
     function m(g,mt){return new THREE.Mesh(g,mt)}
     var root=new THREE.Group();scene.add(root);
     var body=m(new THREE.SphereGeometry(1,48,48),white);body.scale.set(1.02,1.18,.84);body.position.y=-1.85;root.add(body);
@@ -102,101 +153,16 @@
       var r=arms[1];
       if(t<waveUntil){r.rotation.z=2.5+Math.sin(t*12)*.35}else{r.rotation.z+=((.12+Math.sin(t*1.3)*.04)-r.rotation.z)*.12}
       arms[0].rotation.z=-.12-Math.sin(t*1.3)*.04;
-      bulb.material.color.setHSL(.71,.9,.7+Math.sin(t*3)*.08);
+      bulb.material.color.setHSL(.42,.46,.7+Math.sin(t*3)*.08);
       renderer.render(scene,cam);
     }
     if(reduce){render(0);window.addEventListener('pointermove',function(){render(0)})}
-    else{(function loop(){render(clock.getElapsedTime());requestAnimationFrame(loop)})()}
-  }
-
-  /* ---------- Réalisations : défilement continu ---------- */
-  var bTrack=document.getElementById('belt-track'),belt=document.getElementById('belt'),bPause=document.getElementById('belt-pause');
-  bTrack.innerHTML+=bTrack.innerHTML+bTrack.innerHTML;
-  var off=0,speed=60,paused=reduce,hover=false,lastT=performance.now(),jump=0;
-  function setPause(p){paused=p;bPause.innerHTML=p?PLAY:PAUSE;bPause.setAttribute('aria-label',p?'Lecture':'Pause')}
-  setPause(paused);
-  bPause.onclick=function(){setPause(!paused)};
-  var card=function(){return bTrack.children[0].offsetWidth+20};
-  document.getElementById('belt-next').onclick=function(){jump+=card()};
-  document.getElementById('belt-prev').onclick=function(){jump-=card()};
-  belt.addEventListener('mouseenter',function(){hover=true});belt.addEventListener('mouseleave',function(){hover=false});
-  (function roll(now){
-    var dt=Math.min(.05,(now-lastT)/1000);lastT=now;
-    if(!paused&&!hover)off+=speed*dt;
-    if(jump){var s=jump*Math.min(1,dt*8);off+=s;jump-=s;if(Math.abs(jump)<.5){off+=jump;jump=0}}
-    var w=bTrack.scrollWidth/3;if(off>=w)off-=w;if(off<0)off+=w;
-    bTrack.style.transform='translateX('+(-off)+'px)';
-    requestAnimationFrame(roll);
-  })(lastT);
-
-  /* ---------- Projets : diaporama ---------- */
-  var sTrack=document.getElementById('slide-track'),slides=[].slice.call(sTrack.children),dots=document.getElementById('dots'),sp=document.getElementById('sl-pause');
-  var cur=0,sPaused=reduce,DUR=5000,start=performance.now(),elapsed=0;
-  slides.forEach(function(_,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Projet '+(i+1));d.innerHTML='<i></i>';d.onclick=function(){go(i)};dots.appendChild(d)});
-  slides.forEach(function(s,i){s.addEventListener('click',function(e){if(i!==cur){go(i);return}if(s.dataset.href){if(/^https?:/.test(s.dataset.href)){window.open(s.dataset.href,'_blank','noopener')}else{location.href=s.dataset.href}}})});
-  function go(i){
-    cur=(i+slides.length)%slides.length;elapsed=0;start=performance.now();
-    var vw=sTrack.parentNode.clientWidth,sw=slides[0].offsetWidth;
-    sTrack.style.transform='translateX('+((vw-sw)/2-cur*(sw+24))+'px)';
-    slides.forEach(function(s,j){s.classList.toggle('on',j===cur)});
-    [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===cur);d.firstChild.style.transform=j===cur&&sPaused?'scaleX(1)':'scaleX(0)'});
-  }
-  function setSP(p){sPaused=p;sp.innerHTML=p?PLAY:PAUSE;sp.setAttribute('aria-label',p?'Lecture':'Pause');if(!p)start=performance.now()-elapsed}
-  setSP(sPaused);
-  sp.onclick=function(){setSP(!sPaused)};
-  document.getElementById('sl-next').onclick=function(){go(cur+1)};
-  document.getElementById('sl-prev').onclick=function(){go(cur-1)};
-  (function tick(now){
-    if(!sPaused){elapsed=now-start;var p=Math.min(1,elapsed/DUR);var bar=dots.children[cur]&&dots.children[cur].firstChild;if(bar)bar.style.transform='scaleX('+p+')';if(p>=1)go(cur+1)}
-    requestAnimationFrame(tick);
-  })(performance.now());
-  window.addEventListener('resize',function(){go(cur)});
-  go(0);
-  [].forEach.call(document.querySelectorAll('[data-slide]'),function(a){a.addEventListener('click',function(){go(+a.dataset.slide)})});
-
-  /* ---------- Pages : Sécurité, Parcours, À propos ---------- */
-  var views=[].slice.call(document.querySelectorAll('.view')),PAGES=['securite','parcours','apropos'];
-  function route(){
-    var h=(location.hash||'').slice(1);if(h==='a-propos')h='apropos';var page=h==='competences'?'parcours':PAGES.indexOf(h)>-1?h:'accueil';
-    views.forEach(function(v){v.hidden=v.dataset.view!==page});
-    [].forEach.call(document.querySelectorAll('.links a[data-page]'),function(a){a.classList.toggle('cur',a.dataset.page===page)});
-    if(page==='accueil'){
-      go(cur);
-      var el=h&&document.getElementById(h);
-      if(el){setTimeout(function(){el.scrollIntoView({behavior:reduce?'auto':'smooth'})},30)}else{window.scrollTo(0,0)}
-      window.dispatchEvent(new Event('resize'));
-    }else{
-      window.scrollTo(0,0);
-      if(h==='competences')setTimeout(function(){document.getElementById(h).scrollIntoView({behavior:reduce?'auto':'smooth'})},30);
-    }
-    if(!reduce&&'IntersectionObserver' in window){
-      var v=document.querySelector('.view[data-view="'+page+'"]');
-      [].forEach.call(v.querySelectorAll('.rv'),function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');io2.observe(el)}else{el.classList.remove('pre')}});
+    else{
+      var vu=true,tourne=false;
+      function loop(){if(!vu){tourne=false;return}render(clock.getElapsedTime());requestAnimationFrame(loop)}
+      function demarrer(){if(!tourne){tourne=true;loop()}}
+      if('IntersectionObserver' in window)new IntersectionObserver(function(es){vu=es[es.length-1].isIntersecting;if(vu)demarrer()}).observe(wrap);
+      demarrer();
     }
   }
-  var io2='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io2.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
-  window.addEventListener('hashchange',route);
-  route();
-
-  /* Carrousels des pages (défilement par carte) */
-  [].forEach.call(document.querySelectorAll('[data-rail]'),function(rail){
-    var sec=rail.parentNode,step=function(){var c=rail.querySelector('.rail-track').children[0];return c.offsetWidth+20};
-    sec.querySelector('[data-rail-next]').onclick=function(){rail.scrollBy({left:step(),behavior:reduce?'auto':'smooth'})};
-    sec.querySelector('[data-rail-prev]').onclick=function(){rail.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'})};
-  });
-
-  /* Cartes qui se retournent */
-  [].forEach.call(document.querySelectorAll('.flip'),function(f){
-    function t(){f.classList.toggle('on')}
-    f.addEventListener('click',t);
-    f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
-  });
-
-  /* ---------- Copier l'e-mail ---------- */
-  var cp=document.getElementById('copy'),toast=document.getElementById('copied');
-  cp.addEventListener('click',function(){
-    var addr='imhotepkakpo6@gmail.com';
-    function show(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},2200)}
-    try{navigator.clipboard.writeText(addr).then(function(){show('Adresse copiée : '+addr)},function(){show(addr)})}catch(e){show(addr)}
-  });
 })();
