@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Imhotep Kakpo, développeur full stack</title>
-<meta name="description" content="Portfolio d'Imhotep Kakpo, développeur full stack : EPICS Viewer au CEA/IRFU, Onélé, VitalSync, API de réservation. En recherche de stage de janvier à juin 2027.">
+<meta name="description" content="Portfolio d'Imhotep Kakpo, développeur full stack : EPICS Viewer au CEA/IRFU, ParcOps, Onélé, API de réservation, VitalSync. En recherche de stage de janvier à juin 2027.">
 <meta name="author" content="Imhotep Kakpo">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
@@ -30,9 +30,10 @@
         <button type="button" id="dd-btn" aria-expanded="false" aria-controls="dd-menu">Projets <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5l3 3 3-3"/></svg></button>
         <div class="menu" id="dd-menu">
           <a href="#projets" data-slide="0">EPICS Viewer</a>
-          <a href="#projets" data-slide="1">Onélé</a>
-          <a href="#projets" data-slide="2">VitalSync</a>
+          <a href="#projets" data-slide="1">ParcOps</a>
+          <a href="#projets" data-slide="2">Onélé</a>
           <a href="#projets" data-slide="3">Réservation restaurant</a>
+          <a href="#projets" data-slide="4">VitalSync</a>
         </div>
       </div>
       <a href="#securite" data-page="securite">Sécurité</a>
@@ -74,7 +75,14 @@
         </article>
 
         <article class="ach">
-          <a class="pic shot" href="#projets" data-slide="1"><img src="assets/img/onele-tableau-de-bord.webp" alt="Tableau de bord de l'espace RH d'Onélé"></a>
+          <a class="pic shot" href="#projets" data-slide="1"><img src="assets/img/parcops-vue-ensemble.webp" alt="Vue d'ensemble de ParcOps : résumé du parc, serveurs à surveiller et activité"></a>
+          <h3>ParcOps : un parc de serveurs relié à Ansible</h3>
+          <time>Angular · FastAPI · Ansible</time>
+          <p>On recense les serveurs, on vérifie en direct que leur port SSH répond, et Ansible lit la liste dans l'API pour déployer.</p>
+          <a href="https://github.com/Agbadogbe/parcops" target="_blank" rel="noopener">Voir le code ›</a>
+        </article>
+        <article class="ach">
+          <a class="pic shot" href="#projets" data-slide="2"><img src="assets/img/onele-tableau-de-bord.webp" alt="Tableau de bord de l'espace RH d'Onélé"></a>
           <h3>Onélé : API, espace RH et appli mobile</h3>
           <time>Laravel · React · Flutter</time>
           <p>Les RH valident congés, permissions et matériel depuis le web, les employés déposent leurs demandes depuis l'appli.</p>
@@ -82,7 +90,7 @@
         </article>
 
         <article class="ach">
-          <a class="pic shot" href="#projets" data-slide="2"><img src="assets/img/api-reservation-openapi.webp" alt="Documentation OpenAPI de l'API de réservation"></a>
+          <a class="pic shot" href="#projets" data-slide="3"><img src="assets/img/api-reservation-openapi.webp" alt="Documentation OpenAPI de l'API de réservation"></a>
           <h3>Une API de réservation documentée de bout en bout</h3>
           <time>16 routes en OpenAPI</time>
           <p>Réservations, restaurants et utilisateurs, avec authentification JWT et tests automatisés.</p>
@@ -90,7 +98,7 @@
         </article>
 
         <article class="ach">
-          <a class="pic code-pic" href="#projets" data-slide="3"><span class="fname">vitalsync/.github/workflows/ci.yml</span><pre><code><b>on</b>:
+          <a class="pic code-pic" href="#projets" data-slide="4"><span class="fname">vitalsync/.github/workflows/ci.yml</span><pre><code><b>on</b>:
   <b>push</b>:
     <b>branches</b>: [develop, main]
 
@@ -128,6 +136,10 @@
           <div class="art bottom"><img src="assets/img/epics-architecture-sombre.webp" alt="Architecture d'EPICS Viewer"></div>
         </article>
 
+        <article class="slide" data-href="https://github.com/Agbadogbe/parcops">
+          <div class="txt top"><h3>ParcOps</h3><p>Un parc de serveurs vérifié en direct, lu par Ansible.</p><div class="stk">Angular · FastAPI · PostgreSQL · Ansible</div></div>
+          <div class="art bleed"><img src="assets/img/parcops-test-ssh.webp" alt="Liste des serveurs de ParcOps pendant un test SSH de groupe"></div>
+        </article>
         <article class="slide" data-href="https://github.com/Agbadogbe/onele">
           <div class="txt top"><h3>Onélé</h3><p>L'application RH qui relie les équipes en direct.</p><div class="stk">Laravel · React · Flutter · Reverb</div></div>
           <div class="art bleed"><img src="assets/img/onele-demandes.webp" alt="Liste des demandes à valider dans Onélé"></div>
@@ -254,7 +266,7 @@ Route::<i>middleware</i>(<s>'admin'</s>)-&gt;<i>group</i>(function () {
     <section class="chap rv">
       <h3>Outils</h3>
       <ul class="tools">
-        <li>React</li><li>Node.js</li><li>Express</li><li>Laravel</li><li>Flutter</li><li>PostgreSQL</li><li>MongoDB</li><li>SQLite</li><li>Redis</li><li>Docker</li><li>Kubernetes</li><li>Nginx</li><li>GitLab CI</li><li>GitHub Actions</li><li>SonarCloud</li><li>OpenAPI</li>
+        <li>React</li><li>Angular</li><li>TypeScript</li><li>Node.js</li><li>Python</li><li>Express</li><li>Laravel</li><li>Flutter</li><li>PostgreSQL</li><li>MongoDB</li><li>SQLite</li><li>Redis</li><li>Docker</li><li>Kubernetes</li><li>Ansible</li><li>Nginx</li><li>GitLab CI</li><li>GitHub Actions</li><li>SonarCloud</li><li>OpenAPI</li>
       </ul>
     </section>
   </div>
