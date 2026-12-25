@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ParcOps, étude de cas | Imhotep Kakpo</title>
+<meta name="description" content="ParcOps, gestion d'un parc de serveurs lue en direct par Ansible : démonstration en vidéo, choix techniques et tests.">
+<meta name="author" content="Imhotep Kakpo">
+<meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="ParcOps, étude de cas | Imhotep Kakpo">
+<meta property="og:description" content="ParcOps, gestion d'un parc de serveurs lue en direct par Ansible : démonstration en vidéo, choix techniques et tests.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://agbadogbe.github.io/parcops.html">
+<meta property="og:image" content="https://agbadogbe.github.io/assets/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://agbadogbe.github.io/parcops.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <div class="col">
+    <a class="nom" href="index.html">Imhotep Kakpo</a>
+    <button class="btn clair menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu-nav" aria-label="Navigation principale">
+      <ul class="menu" id="menu">
+        <li><a href="index.html#projets">Projets</a></li>
+        <li><a href="index.html#parcours">Parcours</a></li>
+        <li><a href="securite.html">Sécurité</a></li>
+        <li><a href="index.html#apropos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="CV_Imhotep_KAKPO.pdf" download="CV_Imhotep_KAKPO.pdf"><span class="vh">Télécharger mon </span>CV</a>
+  </div>
+</header>
+
+<main id="contenu">
+  <div class="col etude">
+    <a class="retour" href="index.html#projets">Retour aux projets</a>
+    <h1>ParcOps</h1>
+    <p class="chapo">On recense les serveurs d'un parc dans une application web, et Ansible lit cette liste en direct pour déployer.</p>
+    <dl class="fiche">
+      <div><dt>Interface</dt><dd>Angular 22, TypeScript, NgRx SignalStore</dd></div>
+      <div><dt>API et données</dt><dd>Python, FastAPI, PostgreSQL</dd></div>
+      <div><dt>Automatisation</dt><dd>Ansible, Docker, GitHub Actions</dd></div>
+      <div><dt>Tests</dt><dd>82, dont 5 parcours dans le navigateur</dd></div>
+    </dl>
+    <figure class="media" id="demo">
+      <video controls muted playsinline preload="none" width="1600" height="938" poster="assets/img/parcops-demo-affiche.webp" aria-label="Démonstration de ParcOps" aria-describedby="demo-d"><source src="assets/video/parcops-demo.mp4" type="video/mp4"></video>
+      <figcaption id="demo-d">Vidéo de 20 secondes, sans son. Trois serveurs sont testés en direct, puis j'en ajoute un, cache-prod-01, qui apparaît aussitôt dans l'inventaire Ansible. Les serveurs sont fictifs, c'est pourquoi un seul répond.</figcaption>
+    </figure>
+
+    <section class="part" aria-labelledby="p1">
+      <h2 id="p1">Le problème</h2>
+      <div>
+        <p>Avec un fichier d'inventaire écrit à la main, il faut penser à le modifier à chaque serveur ajouté, déplacé ou retiré.</p>
+        <p>Dans ParcOps, la liste des serveurs vit dans une base que l'on consulte et modifie depuis le navigateur. Ansible interroge cette même base : il n'y a plus de fichier à tenir à jour.</p>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="p2">
+      <h2 id="p2">Les choix</h2>
+      <div>
+        <h3>L'inventaire Ansible est une réponse de l'API</h3>
+        <p>Chaque groupe, environnement et étiquette devient un groupe d'hôtes. Les serveurs en maintenance sont exclus par défaut. Un script Python lit cette réponse avec un jeton réservé à cet usage.</p>
+        <figure class="media"><img src="assets/img/parcops-inventaire.webp" width="1600" height="1012" loading="lazy" alt="Page Inventaire Ansible de ParcOps : les groupes générés et les serveurs qu'ils contiennent"></figure>
+        <h3>Les résultats s'affichent un par un</h3>
+        <p>Le test d'un groupe lance jusqu'à vingt connexions en parallèle et envoie chaque réponse dès qu'elle arrive. Un serveur muet ne bloque pas l'affichage des autres.</p>
+        <figure class="code"><figcaption><span>backend/app/routes/serveurs.py</span><a href="https://github.com/Agbadogbe/parcops/blob/main/backend/app/routes/serveurs.py" target="_blank" rel="noopener">Voir sur GitHub</a></figcaption><pre tabindex="0" role="region" aria-label="Extrait de la vérification de groupe"><code><i>for</i> tache <i>in</i> asyncio.as_completed([tester(c) <i>for</i> c <i>in</i> cibles]):
+    (serveur_id, nom, _, _), joignable, duree_ms = <i>await</i> tache</code></pre></figure>
+        <p>Côté Angular, je lis ce flux avec HttpClient plutôt qu'avec EventSource, pour que l'intercepteur ajoute le jeton de connexion comme sur les autres requêtes.</p>
+        <h3>Une nouvelle recherche annule la précédente</h3>
+        <p>Filtres, tri, page et tests en cours sont réunis dans un store NgRx. Si l'utilisateur change de filtre avant la réponse, la requête en cours est abandonnée : l'écran n'affiche pas de résultat périmé.</p>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="p3">
+      <h2 id="p3">Un bug trouvé par les tests</h2>
+      <div>
+        <p>J'avais ajouté une colonne pour les interfaces réseau. Sur une base créée avant, elle était vide, et l'API répondait par une erreur 500. Un parcours Playwright l'a montré.</p>
+        <p>Au démarrage, l'application complète maintenant les anciennes lignes, et un test vérifie qu'un serveur enregistré avant ce changement reste lisible.</p>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="p4">
+      <h2 id="p4">Tests et limites</h2>
+      <div>
+        <ul class="points">
+          <li>48 tests pytest sur l'API, 29 tests Vitest sur l'interface et 5 parcours Playwright sur l'application complète.</li>
+          <li>GitHub Actions les lance avec ansible-lint et la construction des images Docker.</li>
+          <li>Le test SSH vérifie que le port répond. Il n'ouvre pas de session sur le serveur.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="p5">
+      <h2 id="p5">L'essayer</h2>
+      <div>
+        <p>Il faut Docker. L'application démarre ensuite sur le port 8080 avec neuf serveurs fictifs. Les comptes de démonstration sont dans le README.</p>
+        <figure class="code"><pre tabindex="0" role="region" aria-label="Commandes pour lancer ParcOps"><code>git clone https://github.com/Agbadogbe/parcops
+cd parcops
+cp .env.example .env
+docker compose up -d --build</code></pre></figure>
+        <p><a class="lien" href="https://github.com/Agbadogbe/parcops" target="_blank" rel="noopener">Voir le code sur GitHub</a></p>
+      </div>
+    </section>
+
+    <nav class="voisins" aria-label="Autres études de cas">
+      <a href="epics-viewer.html"><strong>EPICS Viewer</strong>La supervision en temps réel d'un laboratoire du CEA</a>
+      <a href="securite.html"><strong>Sécurité applicative</strong>Un an d'audits chez Global IT Service</a>
+    </nav>
+  </div>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="col">
+    <h2>Me contacter</h2>
+    <p>Je cherche un stage de six mois, de janvier à juin 2027, en Île-de-France.</p>
+    <div class="adresse">
+      <a href="mailto:imhotepkakpo6@gmail.com?subject=Stage%20de%20janvier%20%C3%A0%20juin%202027">imhotepkakpo6@gmail.com</a>
+      <button type="button" id="copier" aria-live="polite">Copier l'adresse</button>
+    </div>
+    <div class="pied">
+      <span>© 2026 Imhotep Kakpo</span>
+      <ul>
+        <li><a href="https://github.com/Agbadogbe" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/imhotep-kakpo-9a48a5237" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="CV_Imhotep_KAKPO.pdf" download="CV_Imhotep_KAKPO.pdf">CV en PDF</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
